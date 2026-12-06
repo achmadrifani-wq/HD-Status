@@ -12,8 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
+          build-root-directory: HDStatus
       - run: gradle assembleDebug
+        working-directory: HDStatus
       - uses: actions/upload-artifact@v4
         with:
           name: HDStatus-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: HDStatus/app/build/outputs/apk/debug/*.apk
